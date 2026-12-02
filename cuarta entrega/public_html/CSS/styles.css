@@ -1,0 +1,803 @@
+
+:root {
+    --azul: #12355b;
+    --azul-claro: #e8f3fb;
+    --celeste: #2d8dcc;
+    --amarillo: #f7bf38;
+    --texto: #263746;
+    --blanco: #ffffff;
+    --gris: #f4f7fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--gris);
+    color: var(--texto);
+    font-family: 'Redaction', sans-serif;
+    line-height: 1.5;
+    margin: 0;
+}
+
+a {
+    color: var(--azul);
+}
+
+.contenedor {
+    margin: auto;
+    max-width: 1160px;
+    padding: 0 20px;
+}
+
+.cabecera {
+    background-color: var(--azul);
+    color: var(--blanco);
+    padding: 16px 0;
+}
+
+/* Flexbox: organización de la cabecera */
+.cabecera-flex {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+.marca {
+    color: var(--blanco);
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.marca span {
+    color: var(--amarillo);
+}
+
+.subtitulo {
+    margin: 3px 0 0;
+}
+
+.menu {
+    background-color: #0c2744;
+}
+
+.menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Transición del menú */
+.menu a {
+    color: var(--blanco);
+    display: block;
+    padding: 12px 13px;
+    text-decoration: none;
+    transition: background-color .3s ease;
+}
+
+.menu a:hover,
+.menu a.activo {
+    background-color: var(--celeste);
+}
+
+.menu-toggle {
+    background-color: var(--celeste);
+    border: 0;
+    color: var(--blanco);
+    cursor: pointer;
+    display: none;
+    font: inherit;
+    margin: 8px 0;
+    padding: 9px 12px;
+}
+
+.boton-desplegable {
+    background-color: transparent;
+    border: 0;
+    color: var(--blanco);
+    cursor: pointer;
+    font: inherit;
+    padding: 12px 13px;
+    text-align: left;
+}
+
+.boton-desplegable:hover {
+    background-color: var(--celeste);
+}
+
+.desplegable {
+    position: relative;
+}
+
+.menu .sub-menu {
+    background-color: #0c2744;
+    display: none;
+    min-width: 220px;
+    position: absolute;
+    top: 100%;
+    z-index: 5;
+}
+
+.desplegable:hover .sub-menu,
+.desplegable.abierto .sub-menu {
+    display: block;
+}
+
+.sub-menu a {
+    border-bottom: 1px solid #315879;
+    padding: 10px 13px;
+}
+
+.aviso {
+    background-color: var(--amarillo);
+    color: #362805;
+    font-weight: bold;
+    padding: 7px;
+}
+
+.banner {
+    align-items: center;
+    background: linear-gradient(100deg, rgba(18,53,91,.94), rgba(45,141,204,.78)), url('../imagenes/aseguradoras.jpg') center/cover;
+    color: var(--blanco);
+    display: flex;
+    min-height: 310px;
+}
+
+.banner h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 8px;
+}
+
+.banner p {
+    max-width: 620px;
+}
+
+.boton {
+    background-color: var(--amarillo);
+    border: 2px solid var(--amarillo);
+    color: #17202a;
+    display: inline-block;
+    font-weight: bold;
+    margin: 5px 5px 5px 0;
+    padding: 10px 16px;
+    text-decoration: none;
+    transition: background-color .3s ease, color .3s ease, transform .3s ease;
+}
+
+/* Transición y transformación de botones */
+.boton:hover {
+    background-color: transparent;
+    color: var(--blanco);
+    transform: translateY(-3px);
+}
+
+.boton-secundario {
+    background-color: var(--azul);
+    border-color: var(--azul);
+    color: var(--blanco);
+}
+
+.boton-secundario:hover {
+    color: var(--azul);
+    background-color: var(--blanco);
+}
+
+.principal {
+    padding: 30px 0;
+}
+
+/* Grid Layout: distribución en columnas */
+.dos-columnas {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.tarjeta,
+.lateral {
+    background-color: var(--blanco);
+    border: 1px solid #d4e0ea;
+    margin-bottom: 22px;
+    padding: 22px;
+}
+
+.tarjeta h2,
+.lateral h2 {
+    color: var(--azul);
+    margin-top: 0;
+}
+
+.lateral {
+    background-color: var(--azul-claro);
+}
+
+/* Grid Layout: tarjetas de productos */
+.grilla-productos {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Animación y transformación de tarjetas */
+.producto {
+    background-color: var(--blanco);
+    border: 1px solid #d4e0ea;
+    padding: 20px;
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: aparecer .7s ease both;
+}
+
+.producto:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.producto:nth-child(3) {
+    animation-delay: .3s;
+}
+
+.producto:hover {
+    box-shadow: 0 8px 16px rgba(18,53,91,.18);
+    transform: scale(1.03);
+}
+
+.icono {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.precio {
+    color: #16713a;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Imágenes adaptables */
+.imagen {
+    border: 1px solid #a9b9c8;
+    display: block;
+    height: auto;
+    max-width: 100%;
+    margin: 15px auto;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    border: 1px solid #b8c7d4;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--azul);
+    color: var(--blanco);
+}
+
+tr:nth-child(even) {
+    background-color: #f1f7fb;
+}
+
+/* Grid Layout: formulario */
+.formulario {
+    display: grid;
+    gap: 12px;
+}
+
+.fila-formulario {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr 1fr;
+}
+
+label {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    border: 1px solid #8ea4b8;
+    font: inherit;
+    padding: 9px;
+    width: 100%;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+textarea {
+    min-height: 110px;
+}
+
+fieldset {
+    border: 1px solid #9db5c8;
+    padding: 18px;
+}
+
+legend {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+/* Contenido multimedia */
+.mapa,
+.video {
+    border: 0;
+    height: 330px;
+    width: 100%;
+}
+
+.audio {
+    width: 100%;
+}
+
+/* Grid Layout: entradas del blog */
+.blog-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Animación y transición de entradas */
+.entrada-blog {
+    background-color: #f9fcff;
+    border-left: 5px solid var(--celeste);
+    padding: 18px;
+    animation: aparecer .7s ease both;
+    transition: transform .3s ease, background-color .3s ease;
+}
+
+.entrada-blog:hover {
+    background-color: var(--azul-claro);
+    transform: translateY(-5px);
+}
+
+.resultado {
+    background-color: #eaf7ee;
+    border-left: 5px solid #23864a;
+    margin-top: 16px;
+    padding: 15px;
+}
+
+.oculto {
+    display: none;
+}
+
+.pregunta {
+    background-color: var(--azul-claro);
+    border: 1px solid #b8cfe0;
+    cursor: pointer;
+    font: inherit;
+    margin-top: 8px;
+    padding: 12px;
+    text-align: left;
+    width: 100%;
+}
+
+.respuesta {
+    border: 1px solid #d4e0ea;
+    border-top: 0;
+    margin: 0;
+    padding: 12px;
+}
+
+/* Propiedades para mostrar datos de navegación */
+.dato-navegacion {
+    background-color: #f7fbff;
+    border: 1px dashed #7e9db7;
+    padding: 12px;
+}
+
+/* Ventana flotante o modal */
+.modal {
+    align-items: center;
+    background-color: rgba(0,0,0,.55);
+    display: none;
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.modal.mostrar {
+    display: flex;
+}
+
+.modal-contenido {
+    background-color: var(--blanco);
+    border: 3px solid var(--celeste);
+    max-width: 460px;
+    padding: 24px;
+    width: 100%;
+}
+
+.pie {
+    background-color: var(--azul);
+    color: var(--blanco);
+    margin-top: 20px;
+    padding: 25px 0;
+}
+
+/* Flexbox: distribución del pie de página */
+.pie-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: space-between;
+}
+
+.pie a {
+    color: var(--blanco);
+}
+
+.redes a {
+    margin-right: 12px;
+}
+
+/* Animación mediante keyframes */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animar {
+    animation: aparecer .8s ease both;
+}
+
+/* Diseño responsivo: adaptación a pantallas medianas */
+@media (max-width: 850px) {
+    .dos-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .grilla-productos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Diseño responsivo: adaptación a celulares */
+@media (max-width: 600px) {
+    .cabecera-flex,
+    .fila-formulario {
+        display: block;
+    }
+
+    .cabecera-flex .subtitulo {
+        margin-top: 8px;
+    }
+
+    .menu ul {
+        display: block;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu ul.js-menu {
+        display: none;
+    }
+
+    .menu ul.js-menu.abierto {
+        display: block;
+    }
+
+    .desplegable {
+        position: static;
+    }
+
+    .menu .sub-menu {
+        display: none;
+        position: static;
+        width: 100%;
+    }
+
+    .menu .desplegable.abierto .sub-menu {
+        display: block;
+    }
+
+    .menu a {
+        border-bottom: 1px solid #315879;
+    }
+
+    .grilla-productos,
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        min-height: 250px;
+    }
+
+    .planes-consulta {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Flexbox: tarjetas de planes destacados */
+.planes-destacados .tarjetas-planes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.planes-destacados .tarjeta {
+    width: 250px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Flexbox: tarjetas de planes */
+.planes .tarjetas-planes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.planes .tarjeta {
+    width: 250px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.planes-destacados .tarjeta img {
+    width: 90px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.planes .tarjeta img {
+    width: 90px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* Distribución del contenido para ocupar la altura disponible */
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* Grid Layout: panel de consulta */
+.planes-consulta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.planes-consulta div {
+    background-color: #f4f7fa;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.planes-consulta h3 {
+    color: #12355b;
+    margin-bottom: 8px;
+}
+
+.planes-consulta p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.planes-consulta img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* Tipografía externa: fuente local */
+@font-face {
+    font-family: 'Redaction';
+    src: url('../fuente/RobotoCondensed-VariableFont_wght.ttf');
+    font-weight: 400;
+}
+
+/* Imágenes adaptables y transformaciones */
+img {
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+img:hover {
+    transform: scale(1.08) rotate(3deg) translateY(-5px);
+}
+
+/* ===== Cuarta entrega: gestión de clientes ===== */
+.estadisticas {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    margin-bottom: 20px;
+}
+
+.estadistica {
+    background-color: var(--blanco);
+    border-left: 5px solid var(--celeste);
+    padding: 14px;
+}
+
+.estadistica p {
+    color: var(--azul);
+    font-weight: bold;
+    margin: 0 0 4px;
+}
+
+.estadistica strong {
+    font-size: 1.6rem;
+}
+
+.estadistica span {
+    font-size: 0.9rem;
+}
+
+.herramientas {
+    margin-bottom: 14px;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+.acciones .boton {
+    padding: 6px 10px;
+}
+
+.boton-peligro {
+    background-color: #b3261e;
+    color: var(--blanco);
+}
+
+.boton-peligro:hover {
+    background-color: #8c1d18;
+}
+
+.resultado.error {
+    background-color: #fdecea;
+    border-left-color: #b3261e;
+}
+
+@media (max-width: 600px) {
+    .herramientas {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dos-columnas.gestion {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+}
+
+@media (max-width: 850px) {
+    .dos-columnas.gestion {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Acceso del personal (login) ===== */
+.enlace-acceso {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.enlace-acceso:hover {
+    opacity: 1;
+}
+
+.modal-contenido.login {
+    border-top: 6px solid var(--amarillo);
+    border-radius: 8px;
+    max-width: 400px;
+    animation: aparecer 0.4s ease;
+}
+
+.login-marca {
+    background-color: var(--azul);
+    color: var(--blanco);
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+}
+
+.modal-contenido.login h2 {
+    color: var(--azul);
+    margin: 6px 0;
+}
+
+.login-texto {
+    margin-top: 0;
+}
+
+.sesion-info {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+}
+
+.sesion-info p {
+    margin: 0;
+}
+
+/* ===== Botones a redes sociales (pie de página) ===== */
+.redes {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.redes a.red-icono {
+    color: var(--blanco);
+    display: inline-flex;
+    margin-right: 0;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.redes a.red-icono svg {
+    display: block;
+}
+
+.redes a.red-icono:hover,
+.redes a.red-icono:focus {
+    color: var(--amarillo);
+    transform: translateY(-4px) scale(1.15);
+}

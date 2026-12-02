@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto, audio y video de SeguraPlus.">
+
+    <title>SeguraPlus | Contacto</title>
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="CSS/styles.css">
+   
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <div class="contenedor cabecera-flex">
+
+            <div>
+                <p class="marca">SEGURA<span>PLUS</span></p>
+                <p class="subtitulo">Comunícate con nosotros</p>
+            </div>
+
+            <p>Atención al cliente</p>
+
+        </div>
+    </header>
+
+    <!-- Menú de navegación -->
+    <nav class="menu">
+        <div class="contenedor">
+
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Planes</a></li>
+                <li><a href="cotizacion.html">Cotiza</a></li>
+                <li><a href="sucursales.html">Sucursales</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a class="activo" href="contacto.html">Contacto</a></li>
+            </ul>
+
+        </div>
+    </nav>
+
+    <main class="contenedor principal dos-columnas">
+
+        <div>
+
+            <section class="tarjeta">
+
+                <h1>Formulario de contacto</h1>
+
+                <!-- Formulario con campos de entrada -->
+                <form class="formulario" id="formulario-contacto">
+                    <fieldset>
+
+                        <legend>Escríbenos</legend>
+
+                        <div class="fila-formulario">
+
+                            <div>
+                                <label for="nombre-contacto">Nombre</label>
+
+                                <input
+                                    id="nombre-contacto"
+                                    name="nombre"
+                                    type="text"
+                                    placeholder="Escribe tu nombre"
+                                    required
+                                >
+                            </div>
+
+                            <div>
+                                <label for="correo-contacto">Correo</label>
+
+                                <input
+                                    id="correo-contacto"
+                                    name="correo"
+                                    type="email"
+                                    placeholder="correo@ejemplo.com"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <label for="consulta">Tipo de consulta</label>
+
+                        <select id="consulta" name="consulta">
+                            <option>Información sobre planes</option>
+                            <option>Consulta de AFP u ONP</option>
+                            <option>Asesoramiento empresarial</option>
+                        </select>
+
+                        <label for="mensaje-contacto">Mensaje</label>
+
+                        <textarea
+                            id="mensaje-contacto"
+                            name="mensaje"
+                            required
+                        ></textarea>
+
+                        <input
+                            class="boton boton-secundario"
+                            type="submit"
+                            value="Enviar mensaje"
+                        >
+
+                    </fieldset>
+
+                </form>
+
+            </section>
+
+            <!-- Contenido multimedia: audio local -->
+            <section class="tarjeta">
+
+                <h2>Audio de bienvenida</h2>
+
+                <p>
+                    Este audio es un sonido breve de bienvenida incluido como contenido multimedia local.
+                </p>
+
+                <audio controls>
+                    <source src="audio/audio seguros.mp3" type="audio/mpeg">
+                </audio>
+
+            </section>
+
+            <!-- Contenido multimedia: video local -->
+            <section class="tarjeta">
+
+                <h2>Video informativo</h2>
+
+                <p>
+                    Video de educación financiera incluido como contenido multimedia local.
+                </p>
+
+                <video width="100%" controls>
+                    <source src="Video/financiera.mp4" type="video/mp4">
+                </video>
+
+            </section>
+
+        </div>
+
+        <aside class="lateral">
+
+            <h2>Información de contacto</h2>
+
+            <p>
+                <strong>Correo:</strong>
+                <br>
+                contacto@seguraplus.pe
+            </p>
+
+            <p>
+                <strong>Horario:</strong>
+                <br>
+                Lunes a viernes
+                <br>
+                9:00 a. m. - 5:00 p. m.
+            </p>
+
+            <p>
+                <a href="sucursales.html">Ver mapa de atención</a>
+            </p>
+
+        </aside>
+
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor pie-flex">
+
+            <p>SeguraPlus - Grupo 09</p>
+
+            <a
+                href="https://www.sbs.gob.pe/"
+                target="_blank"
+                rel="noopener"
+            >SBS</a>
+            <!-- Botones a redes sociales -->
+            <div class="redes">
+                <a class="red-icono red-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M10.5 21V8.6C10.5 5.9 12.1 4.2 14.8 4.2H16.8M7 12.4h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="red-icono red-x" href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a class="red-icono red-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2.2"/><rect x="2.8" y="9" width="4.4" height="12"/><path d="M10 9h4.2v1.7c.6-1.1 2-2 3.9-2 3.7 0 4.4 2.4 4.4 5.6V21h-4.4v-6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V21H10z"/></svg>
+                </a>
+                <a class="red-icono red-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>
+                </a>
+                <a class="red-icono red-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2"/></svg>
+                </a>
+                <a class="red-icono red-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M14 3.5v11.2a3.6 3.6 0 1 1-3.6-3.6M14 3.5c.4 2.8 2.2 4.5 5.2 4.7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+
+
+        </div>
+    </footer>
+
+    <!-- Archivo JavaScript externo -->
+    <script src="JS/clases.js"></script>
+    <script src="JS/app.js"></script>
+
+</body>
+
+</html>
